@@ -1,5 +1,177 @@
+<!DOCTYPE html>
 
-Sən mənim ən gözəl təsadüfümsən ❤️
-Bu balaca ürək sənə bir şeyi xatırlatsın: yaxşı ki, varsan. 💗
-Ürəyimdə nə var? 💌
+<html lang="az">
 
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sənin üçün ❤️</title>
+
+<style>
+
+body {
+
+  margin:0;
+
+  height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  text-align:center;
+
+  background:linear-gradient(135deg,#210d29,#641536);
+
+  color:white;
+
+  font-family:Arial,sans-serif;
+
+  overflow:hidden;
+
+}
+
+.heart {
+
+  width:110px;
+
+  height:110px;
+
+  background:#ff174f;
+
+  position:relative;
+
+  transform:rotate(-45deg);
+
+  animation:beat 1s infinite;
+
+  margin:50px 0 70px;
+
+  box-shadow:0 0 50px #ff174f;
+
+}
+
+.heart:before,.heart:after {
+
+  content:"";
+
+  width:110px;
+
+  height:110px;
+
+  background:#ff174f;
+
+  border-radius:50%;
+
+  position:absolute;
+
+}
+
+.heart:before {top:-55px;left:0}
+
+.heart:after {left:55px;top:0}
+
+@keyframes beat {
+
+  50% {transform:rotate(-45deg) scale(1.2)}
+
+}
+
+h1 {font-size:29px}
+
+p {font-size:19px;padding:0 25px}
+
+button {
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:15px 25px;
+
+  background:white;
+
+  color:#c21850;
+
+  font-size:17px;
+
+  font-weight:bold;
+
+}
+
+#msg {margin-top:25px;font-size:20px}
+
+.floating {
+
+  position:absolute;
+
+  bottom:-30px;
+
+  animation:up 5s linear forwards;
+
+}
+
+@keyframes up {
+
+  to {transform:translateY(-110vh);opacity:0}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="heart"></div>
+
+<h1>Sən mənim ən gözəl təsadüfümsən ❤️</h1>
+
+<p>Yaxşı ki, həyatımdasan. Sən mənim üçün çox özəlsən. 💗</p>
+
+<button onclick="love()">Mənə bas ❤️</button>
+
+<div id="msg"></div>
+
+<script>
+
+function love() {
+
+  document.getElementById("msg").innerHTML =
+
+  "SƏNİ ÇOX SEVİRƏM! ❤️";
+
+  for(let i=0;i<35;i++){
+
+    let h=document.createElement("div");
+
+    h.className="floating";
+
+    h.innerHTML="❤️";
+
+    h.style.left=Math.random()*100+"%";
+
+    h.style.animationDuration=(3+Math.random()*4)+"s";
+
+    h.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),7000);
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
